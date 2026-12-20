@@ -11,6 +11,9 @@ Applied to `coinciergebook.app` on 2026-12-20, mirroring `tendijournal.app` (see
 - DNS: four proxied apex `A` records to GitHub Pages (`185.199.108.153` to `185.199.111.153`) and a proxied `www` CNAME to `charistas.github.io`. GitHub Pages redirects `www` to the apex.
 - Encryption mode Full, set by automatic mode.
 - Email Routing on: `support@coinciergebook.app` forwards to the owner's mailbox, catch-all disabled. Cloudflare manages the MX, SPF and DKIM records; `_dmarc` is `v=DMARC1; p=none;`.
+- Outgoing mail through SMTP2GO (verified sender domain): CNAMEs `em798969` to `return.smtp2go.net`, `s798969._domainkey` to `dkim.smtp2go.net` and `link` to `track.smtp2go.net`.
+- Public feedback board on Fider Cloud: `feedback` CNAME to `coincierge.fider.io`.
+- The SMTP2GO and Fider records must stay DNS only. Those services issue their own certificates and check the CNAMEs directly.
 
 - Always Use HTTPS on.
 - Minimum TLS version 1.2, with TLS 1.3 enabled.

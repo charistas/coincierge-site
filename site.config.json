@@ -46,7 +46,11 @@
   "expectedExternalLinks": [
     "https://twodesks.app",
     "https://tendijournal.app",
-    "https://buymeacoffee.com/twodesks"
+    "https://buymeacoffee.com/twodesks",
+    "https://feedback.coinciergebook.app",
+    "https://www.fider.io/legal/privacy",
+    "https://www.fider.io/legal/data-processors",
+    "https://www.fider.io/legal/security-policy"
   ],
   "allowedFormActions": [],
   "requiredMailtoLinks": ["hello@twodesks.app", "support@coinciergebook.app"],
@@ -75,6 +79,7 @@
       "no advertising trackers",
       "European Central Bank",
       "Buy Me a Coffee",
+      "Fider Cloud",
       "Cloudflare"
     ],
     "support.html": [

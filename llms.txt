@@ -7,7 +7,7 @@ Coincierge is entered by hand and does not connect to banks. Records stay on the
 ## Primary Pages
 
 - [Coincierge homepage](https://coinciergebook.app/): What the app does, how sharing and privacy work, and common questions.
-- [Privacy policy](https://coinciergebook.app/privacy.html): App and website privacy details, including on-device storage, iCloud sharing, exchange rates and hosting.
+- [Privacy policy](https://coinciergebook.app/privacy.html): App and website privacy details, including on-device storage, iCloud sharing, exchange rates, public feedback and hosting.
 - [Support](https://coinciergebook.app/support.html): Contact details and answers about sharing, export, backup and devices.
 
 ## Related Sites
@@ -17,6 +17,7 @@ Coincierge is entered by hand and does not connect to banks. Records stay on the
 
 ## Contact
 
+- [Coincierge feedback](https://feedback.coinciergebook.app): Public, non-sensitive product feedback.
 - [Email Coincierge support](mailto:support@coinciergebook.app): Product and app support.
 - [Email Two Desks](mailto:hello@twodesks.app): General studio contact.
 - [Security contact](https://coinciergebook.app/.well-known/security.txt): Security vulnerability disclosure contact.

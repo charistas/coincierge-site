@@ -23,7 +23,7 @@
 - Coincierge is a record-keeping tool. Never present it as financial, tax or investment advice, and keep the footer disclaimer.
 - Never associate the product with cryptocurrency; other businesses use the name Coincierge in that field.
 - Never hardcode two members or a couple. Say household, member, the people you live with.
-- The site has no accounts, no forms, no newsletter signup, and no analytics script. App support is `support@coinciergebook.app` (Cloudflare Email Routing); the studio is `hello@twodesks.app`.
+- The site has no accounts, no forms, no newsletter signup, and no analytics script. App support is `support@coinciergebook.app` (Cloudflare Email Routing); the studio is `hello@twodesks.app`. Public feedback goes to the Fider board at `https://feedback.coinciergebook.app`, which is disclosed in `privacy.html`.
 - Tips go through `https://buymeacoffee.com/twodesks`; payments happen there.
 - The app contains no analytics, ads or trackers, and its only network request outside iCloud is the European Central Bank reference-rate file. If that changes, update `privacy.html` first.
 - Do not claim Cloudflare Web Analytics is active unless it is intentionally enabled and the privacy policy is updated.
