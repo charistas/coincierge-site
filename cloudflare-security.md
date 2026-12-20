@@ -1,12 +1,16 @@
 # Cloudflare Security Hardening
 
-Last checked: not yet. The site has not been deployed.
+Last checked: 2026-12-20
 
-Like `tendijournal.app` and `twodesks.app`, this site is meant to be served from GitHub Pages behind Cloudflare, not from Cloudflare Pages static assets. A Cloudflare Pages `_headers` file will not affect the live responses while GitHub Pages is the origin.
+Like `tendijournal.app` and `twodesks.app`, this site is served from GitHub Pages behind Cloudflare, not from Cloudflare Pages static assets. A Cloudflare Pages `_headers` file will not affect the live responses while GitHub Pages is the origin.
 
-## Settings To Apply
+## Current Settings
 
-None of these are applied to `coinciergebook.app` yet. They mirror the two sibling zones (see `../cloudflare-security.md` in the workspace).
+Applied to `coinciergebook.app` on 2026-12-20, mirroring `tendijournal.app` (see `../cloudflare-security.md` in the workspace).
+
+- DNS: four proxied apex `A` records to GitHub Pages (`185.199.108.153` to `185.199.111.153`) and a proxied `www` CNAME to `charistas.github.io`. GitHub Pages redirects `www` to the apex.
+- Encryption mode Full, set by automatic mode.
+- Email Routing on: `support@coinciergebook.app` forwards to the owner's mailbox, catch-all disabled. Cloudflare manages the MX, SPF and DKIM records; `_dmarc` is `v=DMARC1; p=none;`.
 
 - Always Use HTTPS on.
 - Minimum TLS version 1.2, with TLS 1.3 enabled.
@@ -43,4 +47,4 @@ Expected results:
 - `Access-Control-Allow-Origin: *` is absent.
 - TLS 1.1 and older clients fail with a protocol version error.
 
-Record the date and the observed results here after the first deploy.
+All four were observed on 2026-12-20, along with the `www` redirect to the apex.

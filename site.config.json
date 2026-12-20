@@ -49,7 +49,7 @@
     "https://buymeacoffee.com/twodesks"
   ],
   "allowedFormActions": [],
-  "requiredMailtoLinks": ["hello@twodesks.app"],
+  "requiredMailtoLinks": ["hello@twodesks.app", "support@coinciergebook.app"],
   "bannedPublicTerms": ["free forever", "crypto", "bitcoin", "safe to spend"],
   "disallowedScriptMarkers": [
     "static.cloudflareinsights.com",

@@ -17,5 +17,6 @@ Coincierge is entered by hand and does not connect to banks. Records stay on the
 
 ## Contact
 
-- [Email Two Desks](mailto:hello@twodesks.app): Questions and support.
+- [Email Coincierge support](mailto:support@coinciergebook.app): Product and app support.
+- [Email Two Desks](mailto:hello@twodesks.app): General studio contact.
 - [Security contact](https://coinciergebook.app/.well-known/security.txt): Security vulnerability disclosure contact.

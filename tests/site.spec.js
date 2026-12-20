@@ -82,8 +82,12 @@ for (const pageName of site.pages) {
 }
 
 test("email placeholders are converted to mailto links", async ({ page }) => {
-  await gotoWithConsoleChecks(page, "index.html");
-  for (const email of site.requiredMailtoLinks) {
-    await expect(page.locator(`a[href="mailto:${email}"]`).first()).toBeVisible();
+  const found = new Set();
+  for (const pageName of site.pages) {
+    await gotoWithConsoleChecks(page, pageName);
+    await expect(page.locator("[data-email-user]")).toHaveCount(0);
+    const hrefs = await page.locator('a[href^="mailto:"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    hrefs.forEach((href) => found.add(href.replace("mailto:", "")));
   }
+  expect([...found].sort()).toEqual([...site.requiredMailtoLinks].sort());
 });
