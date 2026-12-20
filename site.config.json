@@ -1,0 +1,86 @@
+{
+  "siteName": "Coincierge",
+  "domain": "https://coinciergebook.app",
+  "previewPort": 8002,
+  "pages": ["index.html", "privacy.html", "support.html"],
+  "sitemapPaths": ["/", "/privacy.html", "/support.html", "/.well-known/security.txt"],
+  "requiredFiles": [
+    "CNAME",
+    "README.md",
+    "index.html",
+    "privacy.html",
+    "support.html",
+    "styles.css",
+    "assets/site.js",
+    "assets/app-icon.png",
+    "assets/favicon.png",
+    "_config.yml",
+    "social-card.png",
+    "social-card.svg",
+    "robots.txt",
+    "sitemap.xml",
+    "llms.txt",
+    ".well-known/security.txt"
+  ],
+  "pagesConfig": {
+    "requiredIncludes": [".well-known"],
+    "requiredExcludes": [
+      ".cache",
+      ".cursor",
+      ".github",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "cloudflare-security.md",
+      "node_modules",
+      "package-lock.json",
+      "package.json",
+      "playwright-report",
+      "playwright.config.js",
+      "site.config.json",
+      "test-results",
+      "tests",
+      "tools"
+    ]
+  },
+  "expectedExternalLinks": [
+    "https://twodesks.app",
+    "https://tendijournal.app",
+    "https://buymeacoffee.com/twodesks"
+  ],
+  "allowedFormActions": [],
+  "requiredMailtoLinks": ["hello@twodesks.app"],
+  "bannedPublicTerms": ["free forever", "crypto", "bitcoin", "safe to spend"],
+  "disallowedScriptMarkers": [
+    "static.cloudflareinsights.com",
+    "cloudflareinsights.com",
+    "beacon.min.js",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "plausible.io",
+    "umami",
+    "fathom"
+  ],
+  "requiredPageText": {
+    "index.html": [
+      "Your household's money, in one place.",
+      "In private testing",
+      "No Coincierge account",
+      "does not provide financial, tax or investment advice"
+    ],
+    "privacy.html": [
+      "no analytics",
+      "no accounts",
+      "no forms",
+      "no advertising trackers",
+      "European Central Bank",
+      "Buy Me a Coffee",
+      "Cloudflare"
+    ],
+    "support.html": [
+      "Contact us",
+      "restored for 30 days",
+      "iOS 26"
+    ]
+  }
+}

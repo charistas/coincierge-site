@@ -1,0 +1,21 @@
+# Coincierge
+
+> Coincierge is a calm, private iPhone app from Two Desks where a household keeps its income, spending, accounts and net wealth together. It is in private testing and is not on the App Store yet.
+
+Coincierge is entered by hand and does not connect to banks. Records stay on the members' devices and, when a household is shared, in Apple's iCloud. There is no Coincierge account, no server for household data, and no ads, analytics or trackers in the app. It is a record-keeping tool and does not provide financial, tax or investment advice.
+
+## Primary Pages
+
+- [Coincierge homepage](https://coinciergebook.app/): What the app does, how sharing and privacy work, and common questions.
+- [Privacy policy](https://coinciergebook.app/privacy.html): App and website privacy details, including on-device storage, iCloud sharing, exchange rates and hosting.
+- [Support](https://coinciergebook.app/support.html): Contact details and answers about sharing, export, backup and devices.
+
+## Related Sites
+
+- [Two Desks](https://twodesks.app/): The studio that makes Coincierge.
+- [Tendi](https://tendijournal.app/): Private mood journal from Two Desks.
+
+## Contact
+
+- [Email Two Desks](mailto:hello@twodesks.app): Questions and support.
+- [Security contact](https://coinciergebook.app/.well-known/security.txt): Security vulnerability disclosure contact.
