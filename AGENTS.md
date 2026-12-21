@@ -18,7 +18,7 @@
 ## Product And Privacy Constraints
 
 - The app is in private testing with no public release date. Do not state or imply a date until the owner sets one.
-- Pricing wording stays narrow: planned to be free, with no ads and no in-app purchases. Never promise "free forever" (app decision 065).
+- Pricing wording stays narrow: planned to be free, with no ads and no in-app purchases. Never promise "free forever" (app decision 065). The one lasting promise the site makes is that exporting and backing up records will never be paid for; `requiredPageText` pins that sentence on the home page, so changing it is a deliberate decision. The privacy wording must not say we never see records: people can send us screenshots or figures in support email or TestFlight feedback.
 - Calm by default: no urgency, no guilt, no "overdue" framing, no scores or streak language.
 - Coincierge is a record-keeping tool. Never present it as financial, tax or investment advice, and keep the footer disclaimer.
 - Never associate the product with cryptocurrency; other businesses use the name Coincierge in that field.
