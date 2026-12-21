@@ -10,9 +10,12 @@ Applied to `coinciergebook.app` on 2026-12-20, mirroring `tendijournal.app` (see
 
 - DNS: four proxied apex `A` records to GitHub Pages (`185.199.108.153` to `185.199.111.153`) and a proxied `www` CNAME to `charistas.github.io`. GitHub Pages redirects `www` to the apex.
 - Encryption mode Full, set by automatic mode.
-- Email Routing on: `support@coinciergebook.app` forwards to the owner's mailbox, catch-all disabled. Cloudflare manages the MX, SPF and DKIM records; `_dmarc` is `v=DMARC1; p=none;`.
+- Email Routing on: `support@coinciergebook.app` forwards to the owner's mailbox, catch-all disabled. Cloudflare manages the MX, SPF and DKIM records. `_dmarc` is `p=none` with a `rua` report address from Cloudflare DMARC Management (Email > DMARC Management shows the reports). Move to `p=quarantine` once a week of reports shows only Cloudflare and SMTP2GO passing, then to `p=reject`.
 - Outgoing mail through SMTP2GO (verified sender domain): CNAMEs `em798969` to `return.smtp2go.net`, `s798969._domainkey` to `dkim.smtp2go.net` and `link` to `track.smtp2go.net`.
 - Public feedback board on Fider Cloud: `feedback` CNAME to `coincierge.fider.io`.
+- DNSSEC enabled on 2026-12-21; Cloudflare Registrar adds the DS record itself.
+- CAA: `0 issue "letsencrypt.org"` at the apex (Let's Encrypt serves the Fider and SMTP2GO subdomains and GitHub Pages). Cloudflare adds its own CAs automatically once any CAA record exists, so do not remove that record without checking `dig CAA coinciergebook.app`.
+- GitHub Pages verified domain (account settings > Pages): TXT `_github-pages-challenge-charistas`. Keep it, or someone else's Pages site could claim the domain.
 - The SMTP2GO and Fider records must stay DNS only. Those services issue their own certificates and check the CNAMEs directly.
 
 - Always Use HTTPS on.
