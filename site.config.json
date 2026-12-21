@@ -88,11 +88,11 @@
   ],
   "requiredPageText": {
     "index.html": [
-      "Your household's money, in one place.",
+      "One money book for your household.",
       "In private testing",
       "No Coincierge account",
       "does not provide financial, tax or investment advice",
-      "Exporting and backing up your records will not be something you pay for."
+      "You won't pay to export or back up your records."
     ],
     "privacy.html": [
       "no analytics",
@@ -120,12 +120,12 @@
   "socialCard": {
     "width": 1200,
     "height": 630,
-    "version": "20261220",
-    "pngSha256": "5077ddc7bbc52380c25e5ccd7e4c0ddd483a8fe96086ef60623665988646366c",
+    "version": "20261221",
+    "pngSha256": "0f5037a1a73ef71680d7575c10d21b5721ba3ce024150b54874457fab4df011a",
     "chromiumRevision": "1228",
     "browserVersion": "149.0.7827.55",
     "inputSha256": {
-      "social-card.svg": "d140c268632c69362a14e91466994aa5af6b78321402414a3ecc7725bb995b6a",
+      "social-card.svg": "4988aac4dc0dad8f8fbcabb7a4ac486696d592cb3fcf5e05988a2a3f754ea330",
       "assets/app-icon.png": "af628bae6eafc0bda0412cdec8b45135daec7b4206e84902c3c67b6700dce20b",
       "assets/screenshot-home.png": "8961aefe3376a51d18f3ce75fe76fe9e7ddb7df08b4d2a6bc1e55b1439d38a8c",
       "assets/fonts/Fraunces-opsz-wght-latin.woff2": "c5249733cadca6f1ecbdf833b0353d42ea108a615d0b40ec943d644c871b4a47",
@@ -134,8 +134,8 @@
     "expectedSvgText": [
       "Coincierge",
       "HOUSEHOLD FINANCES, KEPT TOGETHER",
-      "Your household's",
-      "money, in one place.",
+      "One money book",
+      "for your household.",
       "A calm, private app for iPhone from Two Desks.",
       "In private testing"
     ]

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Coincierge</title>
-  <desc id="desc">Your household's money, in one place. A private household finance app for iPhone from Two Desks.</desc>
+  <desc id="desc">One money book for your household. A private household finance app for iPhone from Two Desks.</desc>
   <defs>
     <clipPath id="screenClip">
       <rect x="872" y="82" width="214" height="464" rx="34"/>
@@ -17,8 +17,8 @@
   <image href="assets/app-icon.png" x="96" y="92" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#iconClip)"/>
   <text x="194" y="144" fill="#1B1A17" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="40" font-weight="800">Coincierge</text>
   <text x="96" y="258" fill="#2E6B64" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="24" font-weight="800">HOUSEHOLD FINANCES, KEPT TOGETHER</text>
-  <text x="96" y="340" fill="#1B1A17" font-family="Fraunces, Georgia, serif" font-size="70" font-weight="600">Your household's</text>
-  <text x="96" y="420" fill="#1B1A17" font-family="Fraunces, Georgia, serif" font-size="70" font-weight="600">money, in one place.</text>
+  <text x="96" y="340" fill="#1B1A17" font-family="Fraunces, Georgia, serif" font-size="70" font-weight="600">One money book</text>
+  <text x="96" y="420" fill="#1B1A17" font-family="Fraunces, Georgia, serif" font-size="70" font-weight="600">for your household.</text>
   <text x="96" y="490" fill="#5A564E" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="27">A calm, private app for iPhone from Two Desks.</text>
   <circle cx="104" cy="546" r="6" fill="#D9A23A"/>
   <text x="124" y="555" fill="#2E6B64" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="25" font-weight="800">In private testing</text>

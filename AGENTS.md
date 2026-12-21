@@ -11,7 +11,7 @@
 ## Product Truth
 
 - Coincierge is a phone-first iOS app from Two Desks where a household records income, expenses, accounts and net wealth together. It also works for one person on one iPhone.
-- The public promise is: Your household's money, in one place.
+- The public promise is: One money book for your household.
 - The expected app checkout is `../../Coincierge/` relative to this site; use a user-provided alternate location if needed. If it is unavailable, report the source gap before changing dependent claims.
 - Before changing a product claim, check the app checkout's `docs/product/features.md` and `docs/product/principles.md`. A feature that is agreed but not built must not be described as available.
 
