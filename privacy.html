@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How Coincierge and this website handle your data: records stay on your devices and in iCloud, with no Coincierge server, ads, analytics or trackers.">
+    <meta name="description" content="How Coincierge handles household records, iCloud sync, Apple Pay drafts, device backups, TestFlight feedback and support email.">
     <meta name="theme-color" content="#F5F3EE">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Privacy Policy - Coincierge</title>
@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Coincierge">
     <meta property="og:title" content="Privacy Policy - Coincierge">
-    <meta property="og:description" content="How Coincierge and this website handle your data: records stay on your devices and in iCloud, with no Coincierge server, ads, analytics or trackers.">
+    <meta property="og:description" content="How Coincierge handles household records, iCloud sync, Apple Pay drafts, device backups, TestFlight feedback and support email.">
     <meta property="og:url" content="https://coinciergebook.app/privacy.html">
     <meta property="og:image" content="https://coinciergebook.app/social-card.png?v=20261220">
     <meta property="og:image:type" content="image/png">
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="Coincierge: your household's money, in one place. A private household finance app for iPhone from Two Desks.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Privacy Policy - Coincierge">
-    <meta name="twitter:description" content="How Coincierge and this website handle your data: records stay on your devices and in iCloud, with no Coincierge server, ads, analytics or trackers.">
+    <meta name="twitter:description" content="How Coincierge handles household records, iCloud sync, Apple Pay drafts, device backups, TestFlight feedback and support email.">
     <meta name="twitter:image" content="https://coinciergebook.app/social-card.png?v=20261220">
     <meta name="twitter:image:alt" content="Coincierge: your household's money, in one place. A private household finance app for iPhone from Two Desks.">
     <link rel="preload" href="assets/fonts/Fraunces-opsz-wght-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,11 +40,11 @@
 
     <main class="content-page" id="main">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: December 20, 2026</p>
+        <p class="last-updated">Last updated: December 21, 2026</p>
 
         <section class="content-section highlight-section">
             <h2>The short version</h2>
-            <p>Coincierge is made by Two Desks. The app keeps your household records on your devices and, if you choose to share a household, in Apple's iCloud. We run no server for that data and cannot read it. The app has no Coincierge account, no ads, no analytics and no trackers.</p>
+            <p>Two Desks makes Coincierge. Your records live on your iPhone. If you start a household while signed in to iCloud, it syncs through Apple’s iCloud even if you use it alone. We run no server for your household records. The app has no Coincierge account, no ads, no analytics and no trackers.</p>
             <p>Coincierge is in private testing. This policy covers the test builds and this website, and we will update it before a public release.</p>
         </section>
 
@@ -56,41 +56,43 @@
 
         <section class="content-section">
             <h2>iCloud and sharing</h2>
-            <p>On one iPhone, Coincierge works without iCloud. In that case your records stay on that iPhone only, with no automatic backup, and the app does not move them to iCloud on its own.</p>
-            <p>If you use iCloud, your household's records sync through Apple's iCloud (CloudKit). A shared household is stored in the iCloud account of the person who created it and on the devices of its members. Each member uses their own iCloud account.</p>
-            <p>To invite someone, you enter the email address or phone number of their iCloud account, and Apple uses it to deliver a private invitation. Everyone in a household can see and edit all of its records, including the name each member typed.</p>
+            <p>If you start without an iCloud account, you can keep a household on one iPhone. Coincierge does not sync or back up that household. Signing in later does not move it to iCloud. You can choose to move it in Settings.</p>
+            <p>For a household in iCloud, Apple’s CloudKit keeps your records in the creator’s private iCloud account and syncs them to their devices. Sharing is a separate step. Each invited member uses their own iCloud account and gets a copy on their device after joining.</p>
+            <p>To invite someone, the owner provides an iCloud email address or phone number so Apple can identify the recipient. The owner sends the invitation link. All members can see and edit all household accounts and entries, including those marked personal. Members can see each other’s chosen names.</p>
             <p>Apple processes iCloud data under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Two Desks has no access to it.</p>
         </section>
 
         <section class="content-section">
             <h2>Exchange rates</h2>
-            <p>If your household uses a currency other than the euro, the app downloads a public file of reference rates from the European Central Bank, at most once a day. The request names no currency and contains none of your records. Like any download, it reveals your IP address to the European Central Bank's servers.</p>
+            <p>When you use a currency other than the euro, Coincierge usually checks the European Central Bank’s public reference rates once a day. It can check again for a new currency, for older rates or after a failed download. The bank’s servers receive your IP address. The request names no currency and contains none of your household records.</p>
         </section>
 
         <section class="content-section">
-            <h2>Apple Pay drafts, reminders, widget and Face ID</h2>
+            <h2>Apple Pay drafts, reminders, widget and app lock</h2>
             <ul>
-                <li><strong>Apple Pay drafts.</strong> If you set up the optional Shortcuts automation, iOS passes the shop's name and the amount of an in-person Apple Pay payment to Coincierge on your iPhone, which saves a draft for you to confirm. We receive nothing.</li>
+                <li><strong>Apple Pay drafts.</strong> If you set up a Shortcuts automation for in-person payments, Wallet can pass the amount, shop and card or pass name to Coincierge. The draft stays on that iPhone and other household members cannot see it. Confirming creates a household entry that includes the original shop name, even if you edit the payee. Coincierge remembers which account you chose for the card on that iPhone.</li>
                 <li><strong>Reminders.</strong> Bill reminders are off unless you switch one on. They are scheduled on your device.</li>
                 <li><strong>Widget.</strong> The Home Screen widget reads figures the app saves on your device.</li>
-                <li><strong>Face ID.</strong> If you turn on the app's lock, iOS checks Face ID and tells the app only whether it succeeded.</li>
+                <li><strong>App lock.</strong> Depending on your iPhone and settings, iOS checks Face ID, Touch ID or your device passcode. Coincierge receives the result and has no access to your biometric data or passcode.</li>
             </ul>
         </section>
 
         <section class="content-section">
             <h2>Analytics, ads and tracking</h2>
-            <p>The app contains no analytics, no advertising and no third-party tracking code. We do not sell or share personal data, because we do not collect it.</p>
+            <p>Coincierge contains no analytics, advertising or third-party tracking code. We do not sell personal data. Apple’s beta testing service and the ways you can contact us are described below.</p>
         </section>
 
         <section class="content-section">
             <h2>Test builds</h2>
-            <p>Test builds are distributed through Apple's TestFlight. If you take part, Apple may share crash reports and any feedback or screenshots you choose to send with us, as described in TestFlight. Please leave out anything you would rather we did not see.</p>
+            <p>When you use TestFlight, Apple makes information available to us to manage the beta and investigate problems. This includes your name and email address for email invitations, invitation status, device and operating system, app version, installation date, session counts and crashes.</p>
+            <p>Apple may also share crash reports and any comments or screenshots you send through TestFlight. Please remove private details before sending feedback. You can stop testing in TestFlight or contact us to request removal from the tester list.</p>
         </section>
 
         <section class="content-section">
             <h2>Exporting and deleting your data</h2>
-            <p>Any member can export the household's history as a CSV file or save a full backup file. Those files go wherever you save or send them.</p>
-            <p>You can delete entries and accounts in the app; deleted items can be restored for 30 days. Deleting the app removes the copy on that device. Records synced through iCloud remain in iCloud and on other members' devices until they are deleted there, and you can also manage them in Apple's iCloud settings. Exports and backups you have saved are not affected.</p>
+            <p>Any member can export the household’s history as a CSV file or save a backup file. You choose where those files go. Only the owner can restore a backup while the household is shared. Restoring creates a new household.</p>
+            <p>A backup of your iPhone is separate from Coincierge’s own backup files and iCloud sync. Depending on your settings, a device backup may include app data. Save a backup file in Coincierge if you need to restore your household later.</p>
+            <p>Deleted entries and accounts can be restored for 30 days. Deleting the app removes its local copy. It does not erase records in iCloud, copies on other members’ devices or files you exported or backed up. Manage synced records in Coincierge and your iCloud storage in Apple’s settings.</p>
         </section>
 
         <section class="content-section">
@@ -108,7 +110,8 @@
 
         <section class="content-section">
             <h2>Contact email</h2>
-            <p>If you email us at <span data-email-user="support" data-email-domain="coinciergebook.app">support [at] coinciergebook [dot] app</span>, we receive your email address and whatever you include in the message. We use it to reply. We do not sell it or add it to a marketing list.</p>
+            <p>When you email us, we receive your address, message and any attachments. We use them to answer you and investigate reported issues. Email support opens your email app. Coincierge does not attach records or device details. Cloudflare routes incoming support email and SMTP2GO handles replies sent through our support address.</p>
+            <p>Support emails stay in our mailbox until we delete them. To request deletion of your messages, write to <span data-email-user="support" data-email-domain="coinciergebook.app">support [at] coinciergebook [dot] app</span> and tell us which messages you want deleted. We do not add you to a marketing list.</p>
         </section>
 
         <section class="content-section">

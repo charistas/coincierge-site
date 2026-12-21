@@ -2,7 +2,7 @@
 
 > Coincierge is a calm, private iPhone app from Two Desks where a household keeps its income, spending, accounts and net wealth together. It is in private testing and is not on the App Store yet.
 
-Coincierge is entered by hand and does not connect to banks. Records stay on the members' devices and, when a household is shared, in Apple's iCloud. There is no Coincierge account, no server for household data, and no ads, analytics or trackers in the app. It is a record-keeping tool and does not provide financial, tax or investment advice.
+Coincierge does not connect to banks. Households started while signed in to iCloud sync through iCloud even for one person. A household started without iCloud stays on one iPhone until moved by the user. Apple Pay drafts are private to the receiving iPhone until confirmed. There is no Coincierge account, no server for household data, and no ads, analytics or trackers in the app. It is a record-keeping tool and does not provide financial, tax or investment advice.
 
 ## Primary Pages
 

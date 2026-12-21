@@ -100,12 +100,19 @@
       "no forms",
       "no advertising trackers",
       "European Central Bank",
+      "even if you use it alone",
+      "other household members cannot see it",
+      "Face ID, Touch ID or your device passcode",
+      "session counts and crashes",
+      "a device backup may include app data",
+      "To request deletion of your messages",
       "Buy Me a Coffee",
       "Fider Cloud",
       "Cloudflare"
     ],
     "support.html": [
       "Contact us",
+      "Only the owner can restore a backup while the household is shared",
       "restored for 30 days",
       "iOS 26"
     ]
