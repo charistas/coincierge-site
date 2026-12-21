@@ -52,7 +52,8 @@
       "site.config.json",
       "test-results",
       "tests",
-      "tools"
+      "tools",
+      ".site-root-marker"
     ]
   },
   "expectedExternalLinks": [
@@ -134,64 +135,93 @@
   "claimScanExtraPaths": [
     "llms.txt",
     "social-card.svg",
-    ".well-known/security.txt"
+    ".well-known/security.txt",
+    "styles.css"
   ],
   "claimFamilies": {
     "P": [
-      "free[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+forever",
-      "forever[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
-      "always[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
-      "free[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+for[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+life",
-      "permanently[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
-      "never[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+charge",
-      "no[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+subscriptions[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+ever",
-      "always[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+be[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free"
+      "free[\\s\\W]+forever",
+      "forever[\\s\\W]+free",
+      "always[\\s\\W]+(?:be[\\s\\W]+)?free",
+      "free[\\s\\W]+for[\\s\\W]+life",
+      "lifetime[\\s\\W]+free",
+      "permanently[\\s\\W]+free",
+      "never[\\s\\W]+(?:charge|pay)",
+      "no[\\s\\W]+subscriptions?[\\s\\W]+ever",
+      "free[\\s\\W]+in[\\s\\W]+perpetuity"
     ],
     "D": [
-      "never lose",
-      "won'?t lose",
-      "guarantee[sd]? (?:recover|restor|your)",
-      "(?:bank|military)[- ](?:level|grade)",
-      "100% (?:secure|safe|private)",
-      "end.to.end encrypt",
-      "(?<!\\bno )(?<!\\bnot )(?<!n't )automatic(?:ally)? back(?:ed|s)? ?up",
-      "(?:your|the) (?:records|data|money)\\b.{0,30}(?:is|are|stays?|remains?|will be) (?:always )?(?:safe|secure|protected|backed[- ]?up)",
-      "unhackable"
+      "never[\\s\\W]+(?:be[\\s\\W]+)?(?:lost|lose)",
+      "won'?t[\\s\\W]+lose",
+      "guarantee[sd]?[\\s\\W]+(?:recovery|restore|your|safety)",
+      "\\b(?:bank|military)[\\s\\W]+(?:level|grade)",
+      "100\\s?%[\\s\\W]+(?:secure|safe|private)",
+      "end.to.end[\\s\\W]+encrypt\\w*",
+      "encrypted[\\s\\W]+end.to.end",
+      "zero.knowledge",
+      "(?:fully|completely|totally|perfectly|100%)[\\s\\W]+(?:safe|secure|protected|private)",
+      "automatic(?:ally)?[\\s\\W]+(?:\\w+[\\s\\W]+)?back(?:ed[\\s\\W]+)?(?:s[\\s\\W]+)?up",
+      "backed[\\s\\W]+up[\\s\\W]+automatically",
+      "\\bunhackable\\b",
+      "\\b(?:your|the)[\\s\\W]+(?:records|data|money|finances)\\b.{0,30}\\b(?:is|are|stays?|remains?|will[\\s\\W]+be)[\\s\\W]+(?:always[\\s\\W]+)?(?:safe|secure|protected|backed[\\s\\W]+up)"
     ],
     "B": [
-      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )connects? (?:directly )?(?:to|with) (?:your )?banks?",
-      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )syncs? (?:with|from) (?:your )?banks?",
-      "open[- ]banking",
-      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )automatic(?:ally)? imports?",
-      "bank feeds?",
+      "(?:link|connect|connects|sync|syncs)[\\s\\W]+(?:to[\\s\\W]+|with[\\s\\W]+)?(?:your[\\s\\W]+)?(?:bank|banks|bank[\\s\\W]+accounts?|cards?)\\b",
+      "bank[\\s\\W]+(?:sync|syncing|feeds?|connections?|integrations?|login)",
+      "\\bimports?[\\s\\W]+(?:\\w+[\\s\\W]+){0,3}from[\\s\\W]+(?:your[\\s\\W]+)?banks?",
+      "\\bautomatic(?:ally)?[\\s\\W]+imports?",
+      "\\d[\\d,.]*\\+?[\\s\\W]+banks\\b",
+      "open[\\s\\W]+banking",
       "\\bPlaid\\b"
     ],
     "A": [
-      "\\bfinancial (?:advisor|adviser|planner|coach)\\b",
-      "guarantee[sd]? (?:savings|returns|results)",
-      "(?:helps?|will help) you (?:save|grow|build|get out of)",
-      "save you money",
-      "grow your (?:wealth|money|savings)",
-      "(?:achieve|reach) financial freedom",
-      "\\bget rich\\b",
-      "\\binvestment (?:tips|recommendations|picks)\\b",
-      "(?<!not )(?<!n't )recommends? (?:what|how much) to (?:spend|save|invest)",
-      "\\bsafe to spend\\b"
+      "financial[\\s\\W]+(?:adviser|advisor|planner|coach)",
+      "guarantee[sd]?[\\s\\W]+(?:savings|returns|results)",
+      "\\b(?:helps?|will[\\s\\W]+help)[\\s\\W]+you[\\s\\W]+(?:save|grow|build|budget|get[\\s\\W]+out[\\s\\W]+of|pay[\\s\\W]+off)",
+      "save[\\s\\W]+you[\\s\\W]+money",
+      "save[\\s\\W]+more",
+      "spend[\\s\\W]+(?:smarter|less|wisely)",
+      "how[\\s\\W]+much[\\s\\W]+(?:you[\\s\\W]+can|to)[\\s\\W]+spend",
+      "grow[\\s\\W]+your[\\s\\W]+(?:wealth|money|savings|net[\\s\\W]+worth)",
+      "financial[\\s\\W]+freedom",
+      "get[\\s\\W]+rich",
+      "\\bout[\\s\\W]+of[\\s\\W]+debt",
+      "investment[\\s\\W]+(?:advice|tips|recommendations|picks)",
+      "recommends?[\\s\\W]+(?:what|how[\\s\\W]+much)[\\s\\W]+to[\\s\\W]+(?:spend|save|invest)",
+      "safe[\\s\\W]+to[\\s\\W]+spend"
     ],
     "S": [
       "\\B#1\\b",
-      "\\bbest (?:budget(?:ing)?|finance|money|household) app\\b",
-      "trusted by (?:thousands|millions)",
-      "award[- ]winning",
-      "\\bAI[- ]powered\\b",
-      "\\bsmart insights\\b"
+      "\\bbest[\\s\\W]+(?:\\w+[\\s\\W]+){0,3}app\\b",
+      "trusted[\\s\\W]+by",
+      "award.winning",
+      "\\bAI\\b",
+      "\\bartificial[\\s\\W]+intelligence",
+      "smart[\\s\\W]+insights",
+      "\\brevolutionary\\b",
+      "game.chang"
     ],
     "R": [
-      "\\bon the App Store now\\b",
-      "\\bavailable (?:now )?on the App Store\\b",
-      "\\bdownload (?:it )?(?:now|today)\\b",
-      "\\bnow available\\b"
+      "\\b(?:available|out)[\\s\\W]+(?:now[\\s\\W]+)?on[\\s\\W]+the[\\s\\W]+App[\\s\\W]+Store",
+      "on[\\s\\W]+the[\\s\\W]+App[\\s\\W]+Store[\\s\\W]+now",
+      "\\bdownload[\\s\\W]+(?:it[\\s\\W]+)?(?:now|today)\\b",
+      "download[\\s\\W]+on[\\s\\W]+the[\\s\\W]+App[\\s\\W]+Store",
+      "get[\\s\\W]+it[\\s\\W]+on[\\s\\W]+the[\\s\\W]+App[\\s\\W]+Store",
+      "now[\\s\\W]+available",
+      "out[\\s\\W]+now",
+      "coming[\\s\\W]+soon",
+      "\\blaunch(?:es|ing|ed)?\\b.{0,25}\\b20\\d\\d\\b",
+      "\\brelease[\\s\\W]+date\\b.{0,15}\\b20\\d\\d\\b"
     ]
   },
-  "claimExemptions": []
+  "claimExemptions": [],
+  "claimScanCoverage": {
+    "exempt": [
+      {
+        "path": "assets/fonts/OFL.txt",
+        "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+        "why": "Verbatim SIL Open Font License text for Fraunces, not written by us."
+      }
+    ]
+  }
 }

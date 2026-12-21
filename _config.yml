@@ -1,7 +1,7 @@
 include:
   - ".well-known"
-  - ".site-root-marker"
 exclude:
+  - ".site-root-marker"
   - ".cache"
   - ".cursor"
   - ".github"

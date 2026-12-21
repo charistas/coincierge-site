@@ -111,6 +111,124 @@ def all_attr_values(parser: ParsedHTML, tag_names: Iterable[str], attr_names: It
     return values
 
 
+REQUIRED_CONFIG_KEYS = {
+    "siteName": str, "domain": str, "previewPort": int, "pages": list, "sitemapPaths": list,
+    "requiredFiles": list, "pagesConfig": dict, "expectedExternalLinks": list,
+    "allowedFormActions": list, "requiredMailtoLinks": list, "bannedPublicTerms": list,
+    "disallowedScriptMarkers": list, "requiredPageText": dict, "socialCard": dict,
+    "claimFamilies": dict, "claimScanExtraPaths": list, "claimScanCoverage": dict,
+    "claimExemptions": list,
+}
+NON_EMPTY_KEYS = (
+    "pages", "requiredFiles", "requiredMailtoLinks", "bannedPublicTerms",
+    "disallowedScriptMarkers", "claimFamilies", "claimScanExtraPaths",
+)
+
+
+def check_config_schema() -> None:
+    failures = []
+    for key, kind in REQUIRED_CONFIG_KEYS.items():
+        if key not in CONFIG:
+            failures.append(f"site.config.json is missing {key}")
+        elif not isinstance(CONFIG[key], kind) or isinstance(CONFIG[key], bool):
+            failures.append(f"site.config.json {key} must be a {kind.__name__}")
+    for key in NON_EMPTY_KEYS:
+        if key in CONFIG and not CONFIG[key]:
+            failures.append(f"site.config.json {key} must not be empty")
+    pages_config = CONFIG.get("pagesConfig", {})
+    for key in ("requiredIncludes", "requiredExcludes"):
+        if not isinstance(pages_config.get(key), list) or not pages_config.get(key):
+            failures.append(f"site.config.json pagesConfig.{key} must be a non-empty list")
+    if failures:
+        fail("; ".join(failures))
+
+
+def yaml_publish_rules() -> tuple[list[str], list[str]]:
+    includes: list[str] = []
+    excludes: list[str] = []
+    current: list[str] | None = None
+    for line in read("_config.yml").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped == "include:":
+            current = includes
+        elif stripped == "exclude:":
+            current = excludes
+        elif stripped.startswith("- ") and current is not None and line.startswith(" "):
+            current.append(stripped[2:].strip().strip('"').strip("'"))
+        else:
+            current = None
+    return includes, excludes
+
+
+def path_is_published(path: str, includes: list[str], excludes: list[str]) -> bool:
+    parts = Path(path).parts
+    included = any(path == item or path.startswith(f"{item}/") for item in includes)
+    if any(part.startswith((".", "_")) for part in parts) and not included:
+        return False
+    if any(path == item or path.startswith(f"{item}/") for item in excludes):
+        return False
+    return True
+
+
+def published_files() -> list[str]:
+    includes, excludes = yaml_publish_rules()
+    result = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True)
+    return sorted(path for path in result.stdout.splitlines() if path_is_published(path, includes, excludes))
+
+
+PROSE_SUFFIXES = (".html", ".htm", ".md", ".markdown", ".txt", ".svg", ".xml", ".json", ".css", ".js")
+NOT_PROSE = {"robots.txt", "sitemap.xml", "assets/site.js"}
+
+
+INTERNAL_PATHS = (
+    "AGENTS.md", "CLAUDE.md", "README.md", "cloudflare-security.md", "site.config.json",
+    "package.json", "package-lock.json", "playwright.config.js", "tools", "tests",
+    "node_modules", "test-results", "playwright-report", ".github", ".cursor", ".site-root-marker",
+)
+
+
+def check_internal_files_unpublished() -> None:
+    leaked = [
+        path for path in published_files()
+        if any(path == item or path.startswith(f"{item}/") for item in INTERNAL_PATHS)
+    ]
+    if leaked:
+        fail(f"Internal files would be published by GitHub Pages: {leaked}")
+
+
+def check_claim_scan_coverage() -> None:
+    scanned = {*CONFIG["pages"], *CONFIG["claimScanExtraPaths"]}
+    exempt = {item["path"]: item for item in CONFIG["claimScanCoverage"]["exempt"]}
+    failures = []
+    for path in published_files():
+        if not path.endswith(PROSE_SUFFIXES) or path in scanned or path in NOT_PROSE:
+            continue
+        if path in exempt:
+            if sha256(ROOT / path) != exempt[path]["sha256"]:
+                failures.append(f"{path} changed since it was exempted from the claim scan; re-read it and re-pin its digest")
+            continue
+        failures.append(f"{path} is published but not scanned for public claims; add it to claimScanExtraPaths or pages")
+    for path in scanned:
+        if not (ROOT / path).is_file():
+            failures.append(f"claim scan path is missing: {path}")
+    if failures:
+        fail("; ".join(failures))
+
+
+def check_no_structured_data() -> None:
+    failures = []
+    for page in CONFIG["pages"]:
+        scripts = [attrs for tag, attrs in parse_html(page).tags if tag == "script"]
+        if any(attrs.get("type", "").casefold() == "application/ld+json" for attrs in scripts):
+            failures.append(f"{page} must not contain structured data (application/ld+json)")
+        if len(scripts) != 1 or scripts[0].get("src") != "assets/site.js" or "defer" not in scripts[0]:
+            failures.append(f"{page} must load only the deferred assets/site.js script")
+    if failures:
+        fail("; ".join(failures))
+
+
 def check_required_files() -> None:
     for path in CONFIG["requiredFiles"]:
         if not (ROOT / path).exists():
@@ -121,15 +239,16 @@ def check_pages_publish_config() -> None:
     if (ROOT / ".nojekyll").exists():
         fail(".nojekyll disables _config.yml excludes; remove it before publishing from the repository root")
 
-    config_text = read("_config.yml")
-    pages_config = CONFIG.get("pagesConfig", {})
-    for item in pages_config.get("requiredIncludes", []):
-        if f'- "{item}"' not in config_text and f"- {item}" not in config_text:
-            fail(f"_config.yml must include {item}")
-
-    for item in pages_config.get("requiredExcludes", []):
-        if f'- "{item}"' not in config_text and f"- {item}" not in config_text:
-            fail(f"_config.yml must exclude {item}")
+    includes, excludes = yaml_publish_rules()
+    pages_config = CONFIG["pagesConfig"]
+    for item in pages_config["requiredIncludes"]:
+        if item not in includes:
+            fail(f"_config.yml include: must list {item}")
+    for item in pages_config["requiredExcludes"]:
+        if item not in excludes:
+            fail(f"_config.yml exclude: must list {item}")
+        if item in includes:
+            fail(f"_config.yml must not include {item}")
 
 
 def check_html_pages() -> None:
@@ -178,7 +297,7 @@ def check_html_pages() -> None:
 
 
 def check_forms() -> None:
-    allowed = set(CONFIG.get("allowedFormActions", []))
+    allowed = set(CONFIG["allowedFormActions"])
     for page in CONFIG["pages"]:
         parser = parse_html(page)
         for tag, attrs in parser.tags:
@@ -187,7 +306,7 @@ def check_forms() -> None:
 
 
 def check_mailto_placeholders() -> None:
-    expected = set(CONFIG.get("requiredMailtoLinks", []))
+    expected = set(CONFIG["requiredMailtoLinks"])
     found: set[str] = set()
     for page in CONFIG["pages"]:
         parser = parse_html(page)
@@ -279,8 +398,8 @@ def check_security_txt() -> None:
 
 
 def check_banned_public_terms() -> None:
-    public_files = [*CONFIG["pages"], "llms.txt", "robots.txt", "sitemap.xml"]
-    terms = [term.casefold() for term in CONFIG.get("bannedPublicTerms", [])]
+    public_files = sorted({*CONFIG["pages"], *CONFIG["claimScanExtraPaths"], "robots.txt", "sitemap.xml"})
+    terms = [term.casefold() for term in CONFIG["bannedPublicTerms"]]
     for path in public_files:
         haystack = read(path).casefold()
         for term in terms:
@@ -293,7 +412,7 @@ BLOCK_TAGS = frozenset({
     "figcaption", "blockquote", "title", "button", "label", "div", "section", "header",
     "footer", "nav", "main", "ul", "ol", "details", "table", "tr", "body", "head",
 })
-A11Y_ATTRS = ("alt", "aria-label", "title", "placeholder", "data-email-text", "data-email-label")
+A11Y_ATTRS = ("alt", "aria-label", "aria-description", "title", "placeholder", "data-email-text", "data-email-label")
 
 
 class ClaimText(HTMLParser):
@@ -333,6 +452,11 @@ class ClaimText(HTMLParser):
         if not self.skip:
             self.buffer.append(data)
 
+    def handle_comment(self, data: str) -> None:
+        text = " ".join(data.split())
+        if text:
+            self.units.append(text)
+
 
 def claim_units(path: str, source: str | None = None) -> list[str]:
     source = read(path) if source is None else source
@@ -344,19 +468,35 @@ def claim_units(path: str, source: str | None = None) -> list[str]:
         return parser.units
     if path.endswith(".svg"):
         return svg_text_lines(source)
+    if path.endswith(".css"):
+        return [" ".join(text.split()) for _, text in re.findall(r"content\s*:\s*([\"'])(.*?)\1", source, re.S) if text.strip()]
     return [" ".join(block.split()) for block in re.split(r"\n\s*\n", source) if block.strip()]
 
 
+NEGATION = re.compile(r"\b(?:not|no|never|nor|without|cannot)\b|n't\b", re.IGNORECASE)
+CLAUSE_BREAK = re.compile(r"[.;:!?]|\bbut\b", re.IGNORECASE)
+
+
+def is_negated(text: str, start: int) -> bool:
+    """True when a negation word comes earlier in the same sentence, so honest disclaimers pass."""
+    before = text[:start]
+    clause = CLAUSE_BREAK.split(before)[-1]
+    return bool(NEGATION.search(clause))
+
+
+def claim_hits(text: str) -> list[tuple[str, str]]:
+    hits = []
+    for family, patterns in sorted(CONFIG["claimFamilies"].items()):
+        for pattern in patterns:
+            match = next((m for m in re.finditer(pattern, text, re.IGNORECASE) if not is_negated(text, m.start())), None)
+            if match:
+                hits.append((family, match.group(0)))
+                break
+    return hits
+
+
 def claim_violations(path: str, units: list[str]) -> list[tuple[str, str, str]]:
-    found = []
-    for unit in units:
-        for family, patterns in sorted(CONFIG["claimFamilies"].items()):
-            for pattern in patterns:
-                match = re.search(pattern, unit, re.IGNORECASE)
-                if match:
-                    found.append((family, match.group(0), unit))
-                    break
-    return found
+    return [(family, match, unit) for unit in units for family, match in claim_hits(unit)]
 
 
 def check_prohibited_claims() -> None:
@@ -384,13 +524,33 @@ def check_prohibited_claims() -> None:
 
 
 CLAIM_SELFTEST = {
-    "P": (["Coincierge is free forever.", "It will always be free"], ["Coincierge is planned to be free"]),
-    "D": (["You will never lose a record.", "Bank-level security", "Your records are always safe", "Automatic backups to iCloud"], ["Deleted entries can be restored for 30 days.", "There is then no automatic backup."]),
-    "B": (["Coincierge connects to your bank.", "Automatic import of transactions"], ["Coincierge does not connect to banks.", "No. It doesn't connect to your bank."]),
-    "A": (["Coincierge helps you save more.", "Your personal financial advisor", "It recommends how much to spend."], ["It does not recommend what to spend, save or invest.", "It does not provide financial, tax or investment advice."]),
-    "S": (["The #1 budgeting app", "AI-powered insights"], ["A calm, private app for iPhone"]),
-    "R": (["Available now on the App Store"], ["It is not on the App Store yet."]),
+    "P": (["Coincierge is free forever.", "Free, forever.", "No subscription, ever", "Never pay for Coincierge", "Lifetime free", "It will always be free"],
+          ["Coincierge is planned to be free", "Export is free."]),
+    "D": (["You will never lose a record.", "Your data is never lost", "Bank-level security", "Encrypted end-to-end", "End-to-end encryption",
+           "Zero-knowledge encryption", "Fully secure", "Your records are completely safe", "Your records are always safe",
+           "Automatic iCloud backup", "Backed up automatically to iCloud", "Automatic backups"],
+          ["Deleted entries can be restored for 30 days.", "There is then no automatic backup.", "It is not end-to-end encrypted."]),
+    "B": (["Coincierge connects to your bank.", "Link your bank account", "Connect your bank", "Bank sync", "Imports transactions from your bank",
+           "Connects with over 2,000 banks", "Automatic import of transactions"],
+          ["Coincierge does not connect to banks.", "No. It doesn't connect to your bank.", "No bank feeds.", "We don't use Plaid.",
+           "Coincierge is entered by hand and does not connect to banks."]),
+    "A": (["Coincierge helps you save more.", "Save more every month", "Spend smarter", "Tells you how much you can spend", "Grow your net worth",
+           "Get out of debt faster", "Investment advice", "Your personal financial advisor", "It recommends how much to spend."],
+          ["It does not recommend what to spend, save or invest.", "It does not provide financial, tax or investment advice.",
+           "Coincierge is not a financial adviser.", "It is a record-keeping tool and does not provide financial, tax or investment advice."]),
+    "S": (["The #1 budgeting app", "The best household finance app", "AI insights", "Powered by AI", "Award-winning design"],
+          ["A calm, private app for iPhone", "Your household's money, in one place."]),
+    "R": (["Available now on the App Store", "Download on the App Store", "Get it on the App Store", "Out now", "Coming soon to the App Store",
+           "Launching in March 2027"],
+          ["It is not on the App Store yet.", "Coincierge is not available on the App Store yet.", "We have not set a release date."]),
 }
+EXTRACTOR_SELFTEST = [
+    ('<p>Coincierge <strong>connects</strong> to <em>your bank</em>.</p>', "B"),
+    ('<div aria-description="Bank-level security"></div>', "D"),
+    ('<!-- Free forever -->', "P"),
+    ('<meta name="description" content="The best budgeting app">', "S"),
+    ('<img alt="Download on the App Store" src="x.png">', "R"),
+]
 
 
 def check_claim_selftest() -> None:
@@ -398,12 +558,19 @@ def check_claim_selftest() -> None:
     for family, (must_match, must_pass) in CLAIM_SELFTEST.items():
         patterns = CONFIG["claimFamilies"][family]
         for text in must_match:
-            if not any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns):
+            if family not in [found for found, _ in claim_hits(text)]:
                 failures.append(f"family {family} missed {text!r}")
         for text in must_pass:
-            hits = [f for f, ps in CONFIG["claimFamilies"].items() if any(re.search(p, text, re.IGNORECASE) for p in ps)]
+            hits = claim_hits(text)
             if hits:
-                failures.append(f"families {hits} wrongly flagged {text!r}")
+                failures.append(f"{hits} wrongly flagged {text!r}")
+    for markup, family in EXTRACTOR_SELFTEST:
+        units = claim_units("fixture.html", markup)
+        if not any(found == family for found, _, _ in claim_violations("fixture.html", units)):
+            failures.append(f"extractor missed family {family} in {markup!r}")
+    css_units = claim_units("fixture.css", 'p::after { content: "Bank-level security"; }')
+    if not any(found == "D" for found, _, _ in claim_violations("fixture.css", css_units)):
+        failures.append("extractor missed a claim in a CSS content string")
     if set(CLAIM_SELFTEST) != set(CONFIG["claimFamilies"]):
         failures.append("every claim family needs self-test cases")
     if failures:
@@ -412,7 +579,7 @@ def check_claim_selftest() -> None:
 
 def check_disallowed_script_markers() -> None:
     paths = [*CONFIG["pages"], "assets/site.js"]
-    markers = [marker.casefold() for marker in CONFIG.get("disallowedScriptMarkers", [])]
+    markers = [marker.casefold() for marker in CONFIG["disallowedScriptMarkers"]]
     for path in paths:
         haystack = read(path).casefold()
         for marker in markers:
@@ -421,6 +588,7 @@ def check_disallowed_script_markers() -> None:
 
 
 def main() -> int:
+    check_config_schema()
     checks = [
         check_required_files,
         check_pages_publish_config,
@@ -432,7 +600,10 @@ def main() -> int:
         check_security_txt,
         check_banned_public_terms,
         check_claim_selftest,
+        check_internal_files_unpublished,
+        check_claim_scan_coverage,
         check_prohibited_claims,
+        check_no_structured_data,
         check_disallowed_script_markers
     ]
 
