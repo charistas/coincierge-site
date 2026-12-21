@@ -120,12 +120,12 @@
   "socialCard": {
     "width": 1200,
     "height": 630,
-    "version": "20261221",
-    "pngSha256": "0f5037a1a73ef71680d7575c10d21b5721ba3ce024150b54874457fab4df011a",
+    "version": "20261221b",
+    "pngSha256": "952c2e994f689425e11062ab0e454ed7f0d90360339dfd36a1d40d5457c68e5c",
     "chromiumRevision": "1228",
     "browserVersion": "149.0.7827.55",
     "inputSha256": {
-      "social-card.svg": "4988aac4dc0dad8f8fbcabb7a4ac486696d592cb3fcf5e05988a2a3f754ea330",
+      "social-card.svg": "70d6558566de2b7113111dbf0fe4ec0ce9382f6f9a9b76c1e7abb56071c2e661",
       "assets/app-icon.png": "af628bae6eafc0bda0412cdec8b45135daec7b4206e84902c3c67b6700dce20b",
       "assets/screenshot-home.png": "8961aefe3376a51d18f3ce75fe76fe9e7ddb7df08b4d2a6bc1e55b1439d38a8c",
       "assets/fonts/Fraunces-opsz-wght-latin.woff2": "c5249733cadca6f1ecbdf833b0353d42ea108a615d0b40ec943d644c871b4a47",
@@ -136,7 +136,7 @@
       "HOUSEHOLD FINANCES, KEPT TOGETHER",
       "One money book",
       "for your household.",
-      "A calm, private app for iPhone from Two Desks.",
+      "A private money app for iPhone from Two Desks.",
       "In private testing"
     ]
   },
