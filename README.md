@@ -33,7 +33,7 @@ Run the full local gate before handoff:
 npm test
 ```
 
-This runs static metadata/link/content checks plus Playwright browser rendering and axe accessibility smoke tests. Screenshots are written to `test-results/screenshots/` for desktop `1280x900` and mobile `390x844` review.
+This runs static metadata/link/content checks, the social-card pin, the public-claim rules and their self-test, a check that the test server is serving this folder, plus Playwright browser rendering and axe accessibility smoke tests. Screenshots are written to `test-results/screenshots/` for desktop `1280x900` and mobile `390x844` review.
 
 ## Asset Provenance
 

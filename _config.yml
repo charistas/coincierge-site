@@ -1,5 +1,6 @@
 include:
   - ".well-known"
+  - ".site-root-marker"
 exclude:
   - ".cache"
   - ".cursor"

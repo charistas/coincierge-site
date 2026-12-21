@@ -70,7 +70,9 @@ The browser check starts a local static server, runs desktop `1280x900` and mobi
 - Keep page metadata aligned across canonical URL, Open Graph, Twitter tags, `sitemap.xml`, `robots.txt`, and `llms.txt`.
 - If public copy changes, check `privacy.html`, `support.html` and `llms.txt` for matching claims, and `site.config.json` for required text.
 - Keep `_config.yml` excluding agent, test, and tooling files from GitHub Pages while including `.well-known`; do not add `.nojekyll`.
-- Keep `social-card.png` at `1200x630` when regenerating it with `node tools/render_social_card.mjs`.
+- Keep `social-card.png` at `1200x630`. After changing `social-card.svg`, its images, its font or the renderer, run `npm run card`, then update every digest in `site.config.json` `socialCard` and the `?v=` version in each page's `og:image` and `twitter:image` in the same commit. Never edit a digest alone.
+- `.site-root-marker` must stay published and contain `coincierge-site`. The browser tests refuse to run against a server whose root lacks it, so they cannot pass against another folder or a stale server.
+- `site.config.json` `claimFamilies` lists public claims the site must not make: permanent-free promises, data-safety overclaims, bank connections, financial advice or outcomes, superlatives and an App Store release. They are checked across the pages, `llms.txt`, the social card and `security.txt`. Add a reviewed `claimExemptions` entry only for a deliberate exception, and extend the self-test cases in `tools/verify_static_site.py` when you change a family.
 - Keep Cloudflare notes in `cloudflare-security.md` current if DNS, headers, CSP, or Cloudflare injection behavior changes.
 
 ## Cloudflare Gotchas

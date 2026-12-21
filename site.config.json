@@ -2,10 +2,20 @@
   "siteName": "Coincierge",
   "domain": "https://coinciergebook.app",
   "previewPort": 8002,
-  "pages": ["index.html", "privacy.html", "support.html"],
-  "sitemapPaths": ["/", "/privacy.html", "/support.html", "/.well-known/security.txt"],
+  "pages": [
+    "index.html",
+    "privacy.html",
+    "support.html"
+  ],
+  "sitemapPaths": [
+    "/",
+    "/privacy.html",
+    "/support.html",
+    "/.well-known/security.txt"
+  ],
   "requiredFiles": [
     "CNAME",
+    ".site-root-marker",
     "README.md",
     "index.html",
     "privacy.html",
@@ -23,7 +33,9 @@
     ".well-known/security.txt"
   ],
   "pagesConfig": {
-    "requiredIncludes": [".well-known"],
+    "requiredIncludes": [
+      ".well-known"
+    ],
     "requiredExcludes": [
       ".cache",
       ".cursor",
@@ -53,8 +65,16 @@
     "https://www.fider.io/legal/security-policy"
   ],
   "allowedFormActions": [],
-  "requiredMailtoLinks": ["hello@twodesks.app", "support@coinciergebook.app"],
-  "bannedPublicTerms": ["free forever", "crypto", "bitcoin", "safe to spend"],
+  "requiredMailtoLinks": [
+    "hello@twodesks.app",
+    "support@coinciergebook.app"
+  ],
+  "bannedPublicTerms": [
+    "free forever",
+    "crypto",
+    "bitcoin",
+    "safe to spend"
+  ],
   "disallowedScriptMarkers": [
     "static.cloudflareinsights.com",
     "cloudflareinsights.com",
@@ -87,5 +107,91 @@
       "restored for 30 days",
       "iOS 26"
     ]
-  }
+  },
+  "socialCard": {
+    "width": 1200,
+    "height": 630,
+    "version": "20261220",
+    "pngSha256": "5077ddc7bbc52380c25e5ccd7e4c0ddd483a8fe96086ef60623665988646366c",
+    "chromiumRevision": "1228",
+    "browserVersion": "149.0.7827.55",
+    "inputSha256": {
+      "social-card.svg": "d140c268632c69362a14e91466994aa5af6b78321402414a3ecc7725bb995b6a",
+      "assets/app-icon.png": "af628bae6eafc0bda0412cdec8b45135daec7b4206e84902c3c67b6700dce20b",
+      "assets/screenshot-home.png": "8961aefe3376a51d18f3ce75fe76fe9e7ddb7df08b4d2a6bc1e55b1439d38a8c",
+      "assets/fonts/Fraunces-opsz-wght-latin.woff2": "c5249733cadca6f1ecbdf833b0353d42ea108a615d0b40ec943d644c871b4a47",
+      "tools/render_social_card.mjs": "68a9d3a6984856e0f8dba52bb60f73cdc79e43b9cc203e3275dde1e23b738098"
+    },
+    "expectedSvgText": [
+      "Coincierge",
+      "HOUSEHOLD FINANCES, KEPT TOGETHER",
+      "Your household's",
+      "money, in one place.",
+      "A calm, private app for iPhone from Two Desks.",
+      "In private testing"
+    ]
+  },
+  "claimScanExtraPaths": [
+    "llms.txt",
+    "social-card.svg",
+    ".well-known/security.txt"
+  ],
+  "claimFamilies": {
+    "P": [
+      "free[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+forever",
+      "forever[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
+      "always[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
+      "free[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+for[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+life",
+      "permanently[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free",
+      "never[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+charge",
+      "no[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+subscriptions[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+ever",
+      "always[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+be[-\\u00ad\\u2010-\\u2015\\u2212\\u2011\\u00a0\\s]+free"
+    ],
+    "D": [
+      "never lose",
+      "won'?t lose",
+      "guarantee[sd]? (?:recover|restor|your)",
+      "(?:bank|military)[- ](?:level|grade)",
+      "100% (?:secure|safe|private)",
+      "end.to.end encrypt",
+      "(?<!\\bno )(?<!\\bnot )(?<!n't )automatic(?:ally)? back(?:ed|s)? ?up",
+      "(?:your|the) (?:records|data|money)\\b.{0,30}(?:is|are|stays?|remains?|will be) (?:always )?(?:safe|secure|protected|backed[- ]?up)",
+      "unhackable"
+    ],
+    "B": [
+      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )connects? (?:directly )?(?:to|with) (?:your )?banks?",
+      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )syncs? (?:with|from) (?:your )?banks?",
+      "open[- ]banking",
+      "(?<!\\bnot )(?<!n't )(?<!\\bno )(?<!\\bnever )automatic(?:ally)? imports?",
+      "bank feeds?",
+      "\\bPlaid\\b"
+    ],
+    "A": [
+      "\\bfinancial (?:advisor|adviser|planner|coach)\\b",
+      "guarantee[sd]? (?:savings|returns|results)",
+      "(?:helps?|will help) you (?:save|grow|build|get out of)",
+      "save you money",
+      "grow your (?:wealth|money|savings)",
+      "(?:achieve|reach) financial freedom",
+      "\\bget rich\\b",
+      "\\binvestment (?:tips|recommendations|picks)\\b",
+      "(?<!not )(?<!n't )recommends? (?:what|how much) to (?:spend|save|invest)",
+      "\\bsafe to spend\\b"
+    ],
+    "S": [
+      "\\B#1\\b",
+      "\\bbest (?:budget(?:ing)?|finance|money|household) app\\b",
+      "trusted by (?:thousands|millions)",
+      "award[- ]winning",
+      "\\bAI[- ]powered\\b",
+      "\\bsmart insights\\b"
+    ],
+    "R": [
+      "\\bon the App Store now\\b",
+      "\\bavailable (?:now )?on the App Store\\b",
+      "\\bdownload (?:it )?(?:now|today)\\b",
+      "\\bnow available\\b"
+    ]
+  },
+  "claimExemptions": []
 }

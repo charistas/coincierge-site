@@ -5,6 +5,7 @@ const port = Number(process.env.PORT || site.previewPort);
 
 module.exports = defineConfig({
   testDir: "./tests",
+  globalSetup: require.resolve("./tests/global-setup.js"),
   timeout: 30000,
   outputDir: "test-results",
   reporter: process.env.CI
@@ -18,7 +19,7 @@ module.exports = defineConfig({
   webServer: {
     command: `python3 -m http.server ${port}`,
     url: `http://127.0.0.1:${port}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !process.env.COINCIERGE_SITE_STRICT_SERVER,
     stdout: "pipe",
     stderr: "pipe"
   },
